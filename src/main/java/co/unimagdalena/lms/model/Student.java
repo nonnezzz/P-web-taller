@@ -8,6 +8,10 @@ import java.time.Instant;
 import java.util.List;
 import java.util.UUID;
 
+/**
+ * Entidad que representa un estudiante en el sistema LMS.
+ * Los estudiantes pueden matricularse en cursos y recibir evaluaciones.
+ */
 @Entity
 @Table(name = "student")
 public class Student {
@@ -17,9 +21,15 @@ public class Student {
     @Column(name = "id", updatable = false, nullable = false)
     private UUID id;
 
+    /**
+     * Nombre completo del estudiante.
+     */
     @Column(name = "full_name", nullable = false)
     private String fullName;
 
+    /**
+     * Correo electrónico único del estudiante.
+     */
     @Column(unique = true, nullable = false)
     private String email;
 
@@ -31,17 +41,21 @@ public class Student {
     @Column(name = "updated_at")
     private Instant updatedAt;
 
+    /**
+     * Lista de matriculaciones del estudiante en cursos.
+     */
     @OneToMany(mappedBy = "student", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<Enrollment> enrollments;
 
+    /**
+     * Lista de evaluaciones/calificaciones del estudiante.
+     */
     @OneToMany(mappedBy = "student", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<Assessment> assessments;
 
-    // Constructor
     public Student() {
     }
 
-    // Getters y Setters
     public UUID getId() {
         return id;
     }

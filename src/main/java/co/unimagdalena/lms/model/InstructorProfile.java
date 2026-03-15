@@ -3,6 +3,10 @@ package co.unimagdalena.lms.model;
 import jakarta.persistence.*;
 import java.util.UUID;
 
+/**
+ * Entidad que representa el perfil detallado de un instructor.
+ * Tiene una relación uno a uno con la entidad Instructor.
+ */
 @Entity
 @Table(name = "instructor_profile")
 public class InstructorProfile {
@@ -14,18 +18,22 @@ public class InstructorProfile {
 
     private String phone;
 
+    /**
+     * Biografía del instructor (almacenada como TEXT en la base de datos).
+     */
     @Column(columnDefinition = "TEXT")
     private String bio;
 
+    /**
+     * Instructor asociado a este perfil (relación uno a uno).
+     */
     @OneToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "instructor_id", referencedColumnName = "id")
     private Instructor instructor;
 
-    // Constructor
     public InstructorProfile() {
     }
 
-    // Getters y Setters
     public UUID getId() {
         return id;
     }
