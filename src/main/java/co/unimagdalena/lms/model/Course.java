@@ -8,6 +8,11 @@ import java.time.Instant;
 import java.util.List;
 import java.util.UUID;
 
+/**
+ * Entidad que representa un curso en el sistema LMS.
+ * Un curso contiene lecciones, evaluaciones y tiene un instructor asignado.
+ * Los estudiantes se matriculan en cursos a través de Enrollment.
+ */
 @Entity
 @Table(name = "course")
 public class Course {
@@ -32,24 +37,34 @@ public class Course {
     @Column(name = "updated_at")
     private Instant updatedAt;
 
+    /**
+     * Instructor responsable del curso.
+     */
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "instructor_id", nullable = false)
     private Instructor instructor;
 
+    /**
+     * Lista de lecciones que pertenecen a este curso.
+     */
     @OneToMany(mappedBy = "course", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<Lesson> lessons;
 
+    /**
+     * Lista de matriculaciones de estudiantes en este curso.
+     */
     @OneToMany(mappedBy = "course", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<Enrollment> enrollments;
 
+    /**
+     * Lista de evaluaciones/calificaciones asociadas al curso.
+     */
     @OneToMany(mappedBy = "course", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<Assessment> assessments;
 
-    // Constructor
     public Course() {
     }
 
-    // Getters y Setters
     public UUID getId() {
         return id;
     }

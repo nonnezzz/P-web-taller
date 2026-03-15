@@ -4,6 +4,10 @@ import jakarta.persistence.*;
 import java.time.Instant;
 import java.util.UUID;
 
+/**
+ * Entidad que representa una evaluación o calificación en el sistema LMS.
+ * Las evaluaciones están asociadas a un estudiante y un curso específico.
+ */
 @Entity
 @Table(name = "assessment")
 public class Assessment {
@@ -13,26 +17,39 @@ public class Assessment {
     @Column(name = "id", updatable = false, nullable = false)
     private UUID id;
 
+    /**
+     * Tipo de evaluación (ej: QUIZ, EXAM, ASSIGNMENT).
+     */
     private String type;
 
+    /**
+     * Puntuación obtenida en la evaluación (generalmente de 0 a 100).
+     */
     private int score;
 
+    /**
+     * Fecha y hora en que se realizó la evaluación.
+     */
     @Column(name = "taken_at")
     private Instant takenAt;
 
+    /**
+     * Estudiante que realizó la evaluación.
+     */
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "student_id", nullable = false)
     private Student student;
 
+    /**
+     * Curso al que pertenece la evaluación.
+     */
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "course_id", nullable = false)
     private Course course;
 
-    // Constructor
     public Assessment() {
     }
 
-    // Getters y Setters
     public UUID getId() {
         return id;
     }
