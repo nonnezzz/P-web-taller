@@ -3,6 +3,7 @@ package co.unimagdalena.lms.repo;
 import co.unimagdalena.lms.model.Course;
 import co.unimagdalena.lms.model.Instructor;
 import co.unimagdalena.lms.model.Lesson;
+import org.junit.jupiter.api.AfterAll;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.jdbc.AutoConfigureTestDatabase;
@@ -51,6 +52,11 @@ public class LessonRepoTest {
 
     @Autowired
     private InstructorRepo instructorRepo;
+
+    @AfterAll
+    static void tearDown() {
+        postgres.stop();
+    }
 
     @Test
     public void testFindByCourseIdOrderByOrderIndexAsc() {

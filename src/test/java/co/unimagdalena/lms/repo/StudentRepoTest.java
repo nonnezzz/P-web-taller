@@ -1,6 +1,7 @@
 package co.unimagdalena.lms.repo;
 
 import co.unimagdalena.lms.model.Student;
+import org.junit.jupiter.api.AfterAll;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.jdbc.AutoConfigureTestDatabase;
@@ -44,6 +45,11 @@ public class StudentRepoTest {
 
     @Autowired
     private StudentRepo studentRepo;
+
+    @AfterAll
+    static void tearDown() {
+        postgres.stop();
+    }
 
     @Test
     public void testFindByEmail() {
